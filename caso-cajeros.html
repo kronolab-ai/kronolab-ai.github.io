@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KronoLab · Caso de cajeros automáticos</title>
+<meta name="claude:search" content="Página de un caso de estudio de KronoLab sobre el mantenimiento de 420 cajeros automáticos en el Gran Guayaquil y la península de Santa Elena. Muestra el mapa de la simulación, un gráfico de pesas con los indicadores antes y después, la recomendación, el informe y el detalle técnico plegable. Estilo de hoja técnica con banda azul marino.">
+<meta name="description" content="Caso desafío resuelto con KronoLab: de 78,7 % a 97,2 % de órdenes de mantenimiento a tiempo en 420 cajeros, con las mismas cuatro cuadrillas.">
+<link rel="icon" href="marca/v3-favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="strip"><div class="wrap">
+<a class="logo" href="index.html" aria-label="KronoLab, inicio"><img src="marca/v3-horizontal-oscuro.svg" alt="KronoLab"></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+<nav class="nav" id="nav" aria-label="Principal"><a href="index.html#casos" aria-current="page">Casos</a><a href="index.html#diagnostico">Diagnóstico</a><a href="index.html#metodo">Cómo trabajamos</a><a href="studio.html">KronoLab Studio</a><a href="nosotros.html">Quiénes somos</a><a href="index.html#contacto">Contacto</a><a class="btn" href="index.html#contacto">Solicitar diagnóstico</a></nav>
+</div></header>
+
+<main>
+<section class="band dark"><div class="wrap">
+<p class="migas"><a href="index.html#casos">Casos</a> › Cajeros automáticos</p>
+<h1 style="margin-top:12px">De 78,7&nbsp;% a 97,2&nbsp;% de órdenes a tiempo, sin contratar a nadie</h1>
+<p class="lead">Una red de 420 cajeros en el Gran Guayaquil y la península de Santa Elena debía atender el 90&nbsp;% de las fallas en 4 horas hábiles. Con 4 cuadrillas en una sola base, de lunes a sábado, no llegaba.</p>
+<ul class="sellos"><li>Servicio técnico en campo</li><li>420 puntos</li><li>Caso desafío, no es un cliente</li></ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+<figure class="mapa" style="border-color:var(--rule)"><img src="img/mapa-caso-cajeros.jpg" width="1574" height="838" alt="Mapa del Gran Guayaquil y la península de Santa Elena con los 420 puntos de atención coloreados según su estado, la base central, la base de la península y cuadrillas en ruta, sobre calles de OpenStreetMap"><figcaption>Simulación con la recomendación, día 13 a media mañana: puntos atendidos y pendientes, y cuadrillas en ruta desde la base central y la de la península.</figcaption></figure>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<h2>El resultado: más cumplimiento con las mismas cuadrillas</h2>
+<div class="case" style="margin-top:24px">
+<div class="case-h"><h3>Hoy frente a la recomendación</h3><p>Promedio de 50 réplicas por opción</p></div>
+<div class="key"><span><i class="dot d0"></i>Hoy: 4 cuadrillas en una base, lunes a sábado</span><span><i class="dot d1"></i>Recomendación: las mismas 4 (3 + 1 residente en la península), todos los días y la más cercana primero</span></div>
+<div class="rows" id="rows"></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap dos">
+<div class="texto">
+<h2>Qué se encontró</h2>
+<p>El caso planteaba 12 combinaciones de número de cuadrillas y bases. Ninguna cumplía la meta del 90&nbsp;%.</p>
+<p>La clave fueron dos cambios de reglas, no más personal: atender también el domingo y dejar una cuadrilla residente en la península, a 2 horas de la base central por carretera. Con eso, la península pasa de 52,6&nbsp;% a 99,4&nbsp;% a tiempo.</p>
+<h3>La recomendación</h3>
+<ul><li>Mantener 4 cuadrillas: 3 en la base central y 1 residente en la península.</li><li>Trabajar todos los días y asignar siempre la cuadrilla más cercana.</li><li>Costo: $3&nbsp;753 más al mes (+7&nbsp;%), de $53,3&nbsp;k a $57,0&nbsp;k.</li></ul>
+<div class="cta"><a class="btn" href="index.html#contacto">Solicitar mi diagnóstico</a></div>
+</div>
+<figure class="docs"><img class="p1" src="img/informe-p1.jpg" width="680" height="880" loading="lazy" alt="Primera página del informe del caso de cajeros, con el resumen y un gráfico del nivel de servicio por opción"><img class="p2" src="img/informe-p11.jpg" width="680" height="880" loading="lazy" alt="Página del informe con el gráfico de costo y nivel de servicio de las variantes comparadas"><figcaption>Informe detallado del caso, 15 páginas</figcaption></figure>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<details class="tec"><summary>Para el equipo técnico</summary><div class="cuerpo"><table>
+<tr><th>Datos</th><td>420 puntos tomados de OpenStreetMap (395 en el Gran Guayaquil, 25 en la península) y supuestos de fallas, tiempos y costos documentados en el informe.</td></tr>
+<tr><th>Meta</th><td>90&nbsp;% de órdenes atendidas en 4 horas hábiles.</td></tr>
+<tr><th>Experimentos</th><td>50 réplicas por variante, comparaciones pareadas e intervalos de confianza del 95&nbsp;%.</td></tr>
+<tr><th>Territorio</th><td>Red vial de OpenStreetMap: las cuadrillas se mueven por calles y carreteras reales.</td></tr>
+</table></div></details>
+</div></section>
+
+<section class="band dark cierre"><div class="wrap"><h2>¿Tiene una decisión parecida por delante?</h2><a class="btn oro" href="index.html#contacto">Solicitar mi diagnóstico</a></div></section>
+</main>
+
+<footer><div class="wrap">
+<div><b>KronoLab</b>Diagnósticos de simulación para decidir con cifras. Hecho en Ecuador, de código abierto.<br>© 2026 KronoLab · Creado por Joffre L. León V.</div>
+<div><b>Sitio</b><a href="index.html#casos">Casos</a><a href="index.html#diagnostico">Diagnóstico</a><a href="studio.html">KronoLab Studio</a><a href="nosotros.html">Quiénes somos</a></div>
+<div><b>Contacto</b><a href="mailto:contacto@kronolab.ai">contacto@kronolab.ai</a><a href="https://pypi.org/project/kronolab/">kronolab en PyPI</a><a href="privacidad.html">Aviso de privacidad</a></div>
+</div></footer>
+
+<script src="comun.js"></script>
+</body>
+</html>

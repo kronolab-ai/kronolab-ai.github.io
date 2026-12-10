@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KronoLab · Caso de un centro de distribución</title>
+<meta name="claude:search" content="Página de un caso de estudio de KronoLab sobre un centro de distribución con 600 clientes en el Gran Guayaquil. Compara cinco alternativas con barras de costo a 10 años en valor presente, muestra tres cifras clave y la recomendación, con detalle técnico plegable. Estilo de hoja técnica con banda azul marino.">
+<meta name="description" content="Caso desafío resuelto con KronoLab: ampliar el centro de distribución en el año 3 cuesta $1,07 M menos que mudarse a Durán, con la entrega al día siguiente cumplida todos los años.">
+<link rel="icon" href="marca/v3-favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="strip"><div class="wrap">
+<a class="logo" href="index.html" aria-label="KronoLab, inicio"><img src="marca/v3-horizontal-oscuro.svg" alt="KronoLab"></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+<nav class="nav" id="nav" aria-label="Principal"><a href="index.html#casos" aria-current="page">Casos</a><a href="index.html#diagnostico">Diagnóstico</a><a href="index.html#metodo">Cómo trabajamos</a><a href="studio.html">KronoLab Studio</a><a href="nosotros.html">Quiénes somos</a><a href="index.html#contacto">Contacto</a><a class="btn" href="index.html#contacto">Solicitar diagnóstico</a></nav>
+</div></header>
+
+<main>
+<section class="band dark"><div class="wrap">
+<p class="migas"><a href="index.html#casos">Casos</a> › Centro de distribución</p>
+<h1 style="margin-top:12px">Ampliar el centro en el año 3 cuesta $1,07&nbsp;M menos que mudarse a Durán</h1>
+<p class="lead">Una distribuidora atiende a 600 clientes del Gran Guayaquil y promete entregar al día hábil siguiente en el 95&nbsp;% de los pedidos. Su centro está saturado y la demanda crecerá un 40&nbsp;% en 5 años. ¿Ampliar, mudarse a Durán o tener dos centros?</p>
+<ul class="sellos"><li>Logística</li><li>600 clientes</li><li>Caso desafío, no es un cliente</li></ul>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<h2>Cinco alternativas que cumplen la promesa, ordenadas por costo</h2>
+<div class="case" style="margin-top:24px">
+<div class="case-h"><h3>Costo total a 10 años, en valor presente</h3><p>Millones de USD, con una tasa del 12&nbsp;% · solo las alternativas que cumplen la promesa todos los años</p></div>
+<div class="bars" id="bars" role="list" aria-label="Costo total a 10 años de cada alternativa que cumple la promesa todos los años, en millones de USD"></div>
+<div class="cifras"><div><b>97,7&nbsp;%</b><span>a tiempo hoy, con un preparador más y dos camiones menos (94,4&nbsp;% hoy): $6&nbsp;600 menos al mes</span></div><div><b>Año 2</b><span>hasta entonces alcanza el centro actual, sin margen; con +20&nbsp;% de demanda ya no cumple</span></div><div><b>15 de 15</b><span>casos de sensibilidad (tasa, inversiones, valor residual, demanda) en que Durán sale más caro</span></div></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap dos">
+<div class="texto">
+<h2>Qué se encontró</h2>
+<p>Hoy el centro trabaja con 7 preparadores y 10 camiones, y no llega a la meta. Con un preparador más y dos camiones menos cumple, y además gasta menos: el cuello de botella era la preparación, no la flota.</p>
+<p>Ese margen dura hasta el año 2. Desde el año 3, con la demanda un 20&nbsp;% mayor, hay que ampliar. Quedarse como hoy costaría $6,06&nbsp;M a 10 años, pero deja de cumplir la promesa desde el año 3.</p>
+<h3>La recomendación</h3>
+<ul><li>Ajustar hoy el personal y la flota, y ampliar el centro actual en el año 3.</li><li>Mudarse a Durán solo empataría si su inversión bajara de $2,4&nbsp;M a $1,06&nbsp;M.</li></ul>
+<div class="cta"><a class="btn" href="index.html#contacto">Solicitar mi diagnóstico</a></div>
+</div>
+<div class="panel">
+<h3>Las preguntas del caso</h3>
+<ul class="check">
+<li>¿Qué opción cumple la entrega al día siguiente al menor costo?<small>Ampliar el centro actual, construir uno en Durán o tener los dos.</small></li>
+<li>¿Con cuántos preparadores, camiones y andenes?</li>
+<li>¿Hasta cuándo alcanza con la demanda creciendo?</li>
+<li>¿Cuál cuesta menos a 10 años, sumando inversión y operación?</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<details class="tec"><summary>Para el equipo técnico</summary><div class="cuerpo"><table>
+<tr><th>Datos</th><td>600 clientes y calles de OpenStreetMap; pedidos, tiempos de preparación, carga y costos supuestos y documentados.</td></tr>
+<tr><th>Meta</th><td>Entrega el día hábil siguiente en al menos el 95&nbsp;% de los pedidos.</td></tr>
+<tr><th>Experimentos</th><td>Opciones y niveles de demanda (hoy, +20&nbsp;% y +40&nbsp;%) con rejillas de preparadores × camiones, 50 réplicas por variante.</td></tr>
+<tr><th>Evaluación económica</th><td>Costo a 10 años en valor presente al 12&nbsp;%, con la inversión de cada opción y el costo de operación que da el modelo; sensibilidad a tasa, inversiones, valor residual y demanda.</td></tr>
+</table></div></details>
+</div></section>
+
+<section class="band dark cierre"><div class="wrap"><h2>¿Tiene que decidir dónde y cuánto crecer?</h2><a class="btn oro" href="index.html#contacto">Solicitar mi diagnóstico</a></div></section>
+</main>
+
+<footer><div class="wrap">
+<div><b>KronoLab</b>Diagnósticos de simulación para decidir con cifras. Hecho en Ecuador, de código abierto.<br>© 2026 KronoLab · Creado por Joffre L. León V.</div>
+<div><b>Sitio</b><a href="index.html#casos">Casos</a><a href="index.html#diagnostico">Diagnóstico</a><a href="studio.html">KronoLab Studio</a><a href="nosotros.html">Quiénes somos</a></div>
+<div><b>Contacto</b><a href="mailto:contacto@kronolab.ai">contacto@kronolab.ai</a><a href="https://pypi.org/project/kronolab/">kronolab en PyPI</a><a href="privacidad.html">Aviso de privacidad</a></div>
+</div></footer>
+
+<script src="comun.js"></script>
+</body>
+</html>

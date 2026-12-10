@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KronoLab · KronoLab Studio y tecnología</title>
+<meta name="claude:search" content="Página de la herramienta KronoLab Studio: captura del editor de flujos, cuatro funciones con íconos, explicación de la tecnología abierta sin jerga y un bloque plegable con el detalle técnico. Estilo de hoja técnica con banda azul marino.">
+<meta name="description" content="KronoLab Studio: la herramienta de código abierto con la que se construyen los diagnósticos. Corre en su computadora, sin nube y sin licencias.">
+<link rel="icon" href="marca/v3-favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="strip"><div class="wrap">
+<a class="logo" href="index.html" aria-label="KronoLab, inicio"><img src="marca/v3-horizontal-oscuro.svg" alt="KronoLab"></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+<nav class="nav" id="nav" aria-label="Principal"><a href="index.html#casos">Casos</a><a href="index.html#diagnostico">Diagnóstico</a><a href="index.html#metodo">Cómo trabajamos</a><a href="studio.html" aria-current="page">KronoLab Studio</a><a href="nosotros.html">Quiénes somos</a><a href="index.html#contacto">Contacto</a><a class="btn" href="index.html#contacto">Solicitar diagnóstico</a></nav>
+</div></header>
+
+<main>
+<section class="band dark"><div class="wrap">
+<h1>Tecnología abierta, sin ataduras</h1>
+<p class="lead">Los diagnósticos se construyen con KronoLab Studio, una herramienta hecha en Ecuador y de código abierto. Usted no depende de nosotros ni paga licencias para volver a usar su modelo.</p>
+<ul class="sellos"><li>Código abierto</li><li>$0 de licencia</li><li>Corre en su computadora</li><li>Sus datos no salen a la nube</li></ul>
+</div></section>
+
+<section class="band"><div class="wrap dos">
+<div class="browser"><div class="bar"><i></i><i></i><i></i></div><a href="img/kronolab-studio.jpg"><img src="img/kronolab-studio.jpg" width="1600" height="822" loading="lazy" alt="Pantalla de KronoLab Studio con el escenario de mantenimiento de cajeros abierto en la pestaña Flujo: fuente de fallas, diagnóstico, decisión de repuesto, reparación, prueba y cierre"></a></div>
+<ul class="feat">
+<li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/><path d="M10 7h4v10"/></svg></span><div><b>El flujo, dibujado y editable</b><span>Cada paso de la operación es una caja que se abre y se ajusta sin programar.</span></div></li>
+<li><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span><div><b>La operación, sobre el mapa</b><span>Reproducción animada de cada día, con calles reales y sin conexión a internet.</span></div></li>
+<li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>Opciones comparadas con un clic</b><span>Varias opciones, repetidas muchas veces en las mismas condiciones, con gráficas y la recomendada.</span></div></li>
+<li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><div><b>Todo en una plantilla Excel</b><span>Cada supuesto del modelo es una fila que su equipo puede leer, discutir y cambiar.</span></div></li>
+</ul>
+</div></section>
+
+<section class="band zone"><div class="wrap dos">
+<div class="texto">
+<h2>Qué significa para usted</h2>
+<p>El modelo es suyo. Puede correrlo en su computadora, sin internet, sin nube y sin pagar mensualidades.</p>
+<p>Como el código es abierto, cualquier especialista puede revisar cómo se calculan los resultados. No hay una caja negra entre sus datos y la recomendación.</p>
+</div>
+<div class="texto">
+<h2>Sus datos, en su red</h2>
+<p>Trabajamos en sus equipos o en los nuestros. No instalamos nada en sus servidores y no usamos servicios en la nube para procesar su información.</p>
+<div class="cta"><a class="btn" href="index.html#contacto">Solicitar mi diagnóstico</a></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<details class="tec"><summary>Para el equipo técnico</summary><div class="cuerpo"><table>
+<tr><th>Licencia</th><td>Apache-2.0. Paquete <a href="https://pypi.org/project/kronolab/">kronolab en PyPI</a>, versión 1.0.</td></tr>
+<tr><th>Motor</th><td>Python: simulación de eventos discretos con SimPy y agentes que se mueven por el territorio con Mesa, con un solo reloj.</td></tr>
+<tr><th>Escenarios</th><td>Libro Excel (una hoja por tipo de objeto) o YAML; el panel en el navegador edita los dos.</td></tr>
+<tr><th>Territorio</th><td>Mapas con calles de OpenStreetMap sin conexión y red vial con distancias y tiempos por carretera.</td></tr>
+<tr><th>Rigor</th><td>Réplicas, intervalos de confianza del 95&nbsp;% y comparaciones pareadas con las mismas semillas.</td></tr>
+<tr><th>Instalación</th><td>Instalador de un clic: no hace falta tener Python ni ser administrador.</td></tr>
+</table></div></details>
+</div></section>
+
+<section class="band dark cierre"><div class="wrap"><h2>La herramienta es abierta. La respuesta a su decisión es el diagnóstico.</h2><a class="btn oro" href="index.html#contacto">Solicitar mi diagnóstico</a></div></section>
+</main>
+
+<footer><div class="wrap">
+<div><b>KronoLab</b>Diagnósticos de simulación para decidir con cifras. Hecho en Ecuador, de código abierto.<br>© 2026 KronoLab · Creado por Joffre L. León V.</div>
+<div><b>Sitio</b><a href="index.html#casos">Casos</a><a href="index.html#diagnostico">Diagnóstico</a><a href="studio.html">KronoLab Studio</a><a href="nosotros.html">Quiénes somos</a></div>
+<div><b>Contacto</b><a href="mailto:contacto@kronolab.ai">contacto@kronolab.ai</a><a href="https://pypi.org/project/kronolab/">kronolab en PyPI</a><a href="privacidad.html">Aviso de privacidad</a></div>
+</div></footer>
+
+<script src="comun.js"></script>
+</body>
+</html>
