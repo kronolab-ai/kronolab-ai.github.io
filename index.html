@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="marca/v3-favicon.svg" type="image/svg+xml">
+<title>KronoLab · Simulación de operaciones</title>
+<meta name="claude:search" content="Página de presentación de KronoLab, un servicio de consultoría que simula operaciones para decidir cuántos recursos, turnos y bases hacen falta para cumplir un nivel de servicio al menor costo. Muestra un mapa de la simulación, dos casos resueltos (mantenimiento de cajeros, con un gráfico antes y después, y un centro de distribución, con el costo a 10 años de cada alternativa), capturas de la herramienta y del informe, las preguntas que responde, el método de trabajo y el contacto. Estilo de hoja técnica con franja azul marino y el logotipo de KronoLab.">
+<meta name="description" content="Simulamos su operación antes de cambiarla: cuadrillas, turnos, bases, colas y rutas. Decida con intervalos de confianza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE work: a consultancy shown to operations managers, sober and exact
+   IDEA an engineering datasheet for a decision: title strip, ruled panels, figures with units
+   PICTURE the solved ATM case as large before/after dumbbells (service up, small cost rise); the DC case as ranked present-value bars, recommended in gold
+   COLOUR brand palette: navy #0B132B strip and closing band, cobalt #0077B6 marks and buttons, pale #eef3f9 zones, gold for the result (#8A6A12 on white, #D4AF37 on navy)
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT laptop: strip, title over the case panel full width, then ruled bands; phone: stacked in that order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0B132B);--ink:light-dark(#0B132B,#eef0f6);--soft:light-dark(#4a5570,#aab4c9);--co:light-dark(#0077B6,#38A9E0);--zone:light-dark(#eef3f9,#121c3a);--rule:light-dark(#d5dcea,#25325a);--res:light-dark(#8A6A12,#E0BE4F);--resm:light-dark(#C49A2C,#D4AF37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(26px,3vw,34px);text-wrap:balance}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--co)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.strip{background:#0B132B;color:#fff;padding:14px max(5vw,16px)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}
+.logo{font:700 21px 'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.nav a{color:#fff;text-decoration:none;font-size:15px;opacity:.9}
+.nav a:hover{opacity:1;text-decoration:underline}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px 56px;align-items:end}
+.lead{font-size:18px;color:var(--soft);max-width:58ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--co);color:#fff;border-radius:6px;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}.btn:focus-visible{outline:3px solid var(--res);outline-offset:2px}
+.mail{font-size:15px;color:var(--soft)}
+.case{border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-top:clamp(24px,3vw,40px)}
+.case-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:18px 22px;background:var(--zone);border-bottom:1px solid var(--rule)}
+.case-h p{font-size:15px;color:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);padding:14px 22px 0}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.d0{background:var(--bg);border:2.5px solid var(--co)}.d1{background:var(--resm)}
+.bars{padding:10px 22px 14px}
+.pv{display:grid;grid-template-columns:310px minmax(0,1fr) 92px;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.pv:last-child{border-bottom:0}
+.pv .fill{height:14px;border-radius:0 4px 4px 0;background:var(--bar,light-dark(#9fb0cc,#4a5d8c))}
+.pv.best .fill{background:var(--resm)}
+.pv .val b{color:var(--ink)}.pv.best .lab,.pv.best .val b{color:var(--res)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.facts>div{padding:16px 22px;border-right:1px solid var(--rule)}.facts>div:last-child{border-right:0}
+.facts b{display:block;font:600 24px 'Space Grotesk',Arial,sans-serif;letter-spacing:-.01em;color:var(--res)}
+.facts span{font-size:14.5px;color:var(--soft)}
+.rows{padding:6px 22px 18px}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.lab{font-weight:600;font-size:15px;line-height:1.3}.lab small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.track{position:relative;height:26px}
+.track::before{content:'';position:absolute;left:0;right:0;top:12px;height:2px;background:var(--rule)}
+.seg{position:absolute;top:10px;height:6px;background:var(--resm);opacity:.45;border-radius:3px}
+.track .dot{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px}
+.val{font:600 15px 'Space Grotesk',Arial,sans-serif;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.val b{color:var(--res)}
+.note{font-size:13.5px;color:var(--soft);padding:0 22px 18px}
+.shot{margin:clamp(24px,3vw,40px) 0 0;border-radius:8px;overflow:hidden;border:1px solid var(--rule);position:relative;background:var(--zone)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{position:absolute;left:14px;top:14px;background:rgba(11,15,26,.84);color:#fff;font-size:14px;line-height:1.4;padding:8px 12px;border-radius:6px;max-width:min(440px,calc(100% - 28px))}
+.app{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px 52px;align-items:center;margin-top:28px}
+.browser{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 12px 28px -20px rgba(11,15,26,.45)}
+.bar{height:28px;background:var(--zone);border-bottom:1px solid var(--rule);display:flex;gap:6px;align-items:center;padding:0 12px}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--rule)}
+.browser img{display:block;width:100%;height:auto}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.feat li{border-left:3px solid var(--co);padding-left:16px}
+.feat b{display:block;font-family:'Space Grotesk',Arial,sans-serif;font-size:18px;font-weight:600}
+.feat span{color:var(--soft);font-size:15.5px}
+.docs{position:relative;height:320px;margin-top:30px;max-width:420px}
+.docs img{position:absolute;width:200px;height:auto;border:1px solid var(--rule);background:#fff;box-shadow:0 12px 26px -16px rgba(11,15,26,.5)}
+.docs .p1{left:0;top:22px;transform:rotate(-3deg)}
+.docs .p2{left:160px;top:0;transform:rotate(2.5deg)}
+.docs figcaption{position:absolute;left:0;bottom:0;font-size:13.5px;color:var(--soft)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:26px}
+.grid4>div{padding:20px 22px 22px 0;border-right:1px solid var(--rule)}
+.grid4>div+div{padding-left:22px}.grid4>div:last-child{border-right:0}
+.grid4 p{color:var(--soft);margin-top:8px;font-size:15.5px}
+.zone{background:var(--zone)}
+.line{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:30px}
+.line::before{content:'';position:absolute;left:9px;right:calc((100% - 72px)/4 - 9px);top:9px;height:6px;background:var(--co);border-radius:3px}
+.stop{position:relative;padding-top:38px}
+.stop::before{content:'';position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--co)}
+.stop:last-child::before{border-color:var(--resm)}
+.stop p{color:var(--soft);margin-top:6px;font-size:15.5px}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:start}
+.spec{width:100%;border-collapse:collapse;font-size:15.5px}
+.spec th{text-align:left;font-weight:600;width:34%;padding:11px 16px 11px 0;vertical-align:top;border-top:1px solid var(--rule)}
+.spec td{padding:11px 0;border-top:1px solid var(--rule);color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tags span{border:1px solid var(--rule);border-radius:999px;padding:7px 14px;font-size:15px}
+.close{background:#0B132B;color:#fff}
+.close .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.close h2{max-width:24ch}.close p{color:#dfe6ff;margin-top:10px}
+.close .btn{background:#D4AF37;color:#0B132B}
+.obra{background:#D4AF37;color:#0B132B;text-align:center;font-size:15px;font-weight:600;padding:9px max(5vw,16px)}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+@media(max-width:900px){.hero .top,.offer,.app{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid4>div:nth-child(2){border-right:0}.grid4>div:nth-child(3){padding-left:0}.grid4>div:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media(max-width:600px){.pv{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.pv .track2{grid-column:1/-1;grid-row:2}.facts{grid-template-columns:minmax(0,1fr)}.facts>div{border-right:0;border-bottom:1px solid var(--rule)}.facts>div:last-child{border-bottom:0}.shot figcaption{position:static;max-width:none;border-radius:0}.docs{height:270px}.docs img{width:165px}.docs .p2{left:130px}.row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.track{grid-column:1/-1;grid-row:2}.line{grid-template-columns:minmax(0,1fr);gap:18px}.line::before{left:9px;right:auto;top:9px;bottom:9px;width:6px;height:auto}.stop{padding:0 0 0 40px}.grid4{grid-template-columns:minmax(0,1fr)}.grid4>div{border-right:0;padding-left:0!important;border-top:1px solid var(--rule)}.grid4>div:first-child{border-top:0}}
+@media(prefers-reduced-motion:no-preference){.seg{transition:width .8s ease}}
+</style>
+</head>
+<body>
+<header class="strip"><div class="wrap">
+<a class="logo" href="#inicio" aria-label="KronoLab"><img src="marca/v3-horizontal-oscuro.svg" alt="KronoLab" style="display:block;height:30px;width:auto"></a>
+<nav class="nav"><a href="#caso">Casos</a><a href="#preguntas">Qué resolvemos</a><a href="#metodo">Cómo trabajamos</a><a href="#herramienta">Herramienta</a><a href="#oferta">Diagnóstico</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+<div class="obra" role="status">Sitio en construcción: algunas secciones todavía pueden cambiar.</div>
+
+<main id="inicio">
+<section class="band hero"><div class="wrap top">
+<div>
+<h1>¿Cuántos recursos necesita para cumplir su nivel de servicio, al menor costo?</h1>
+</div>
+<div>
+<p class="lead">Simulamos su operación antes de cambiarla: cuadrillas, turnos, bases, colas y rutas sobre el mapa real de su territorio. Usted decide con cifras e intervalos de confianza, no con supuestos.</p>
+<div class="cta"><a class="btn" href="mailto:contacto@kronolab.ai?subject=Diagn%C3%B3stico%20KronoLab">Solicitar un diagnóstico</a><span class="mail">contacto@kronolab.ai</span></div>
+</div>
+</div>
+
+<div class="wrap"><figure class="shot"><img src="img/mapa-caso-cajeros.jpg" width="1574" height="838" alt="Mapa del Gran Guayaquil y la península de Santa Elena con los 420 puntos de atención del caso de cajeros coloreados según su estado, la base central, la base de la península y cuadrillas en ruta, sobre calles de OpenStreetMap"><figcaption>Simulación del caso de cajeros, día 13 a media mañana: puntos atendidos y pendientes, y cuadrillas en ruta desde la base central y la de la península.</figcaption></figure></div>
+
+<div class="wrap"><div class="case" id="caso">
+<div class="case-h"><h2>Caso de cajeros: de 78,7&nbsp;% a 97,2&nbsp;% a tiempo, sin contratar a nadie</h2><p>420 puntos en el Gran Guayaquil y la península de Santa Elena · meta: 90&nbsp;% en 4 h hábiles · 50 réplicas por variante</p></div>
+<div class="key"><span><i class="dot d0"></i>Hoy: 4 cuadrillas en una base, lunes a sábado</span><span><i class="dot d1"></i>Recomendación: las mismas 4 (3 + 1 residente en la península), todos los días y la más cercana primero</span></div>
+<div class="rows" id="rows"></div>
+<p class="note">Caso desafío resuelto con KronoLab con puntos de OpenStreetMap y supuestos documentados; no es un cliente. Ninguna de las 12 combinaciones de cuadrillas y bases que planteaba el caso cumplía la meta: la clave fueron el domingo y la península. Costo: +$3&nbsp;753 al mes (+7&nbsp;%).</p>
+</div></div>
+
+<div class="wrap"><div class="case" id="caso-cd">
+<div class="case-h"><h2>Caso de un centro de distribución: ampliar en el año 3 cuesta $1,07&nbsp;M menos que mudarse a Durán</h2><p>600 clientes · entrega al día hábil siguiente, meta 95&nbsp;% · demanda +40&nbsp;% en 5 años · costo a 10 años en valor presente, al 12&nbsp;%</p></div>
+<div class="bars" id="bars" role="list" aria-label="Costo total a 10 años de cada alternativa que cumple la promesa todos los años, en millones de USD"></div>
+<div class="facts">
+<div><b>97,7&nbsp;%</b><span>a tiempo hoy, con un preparador más y dos camiones menos (94,4&nbsp;% hoy): $6&nbsp;600 menos al mes</span></div>
+<div><b>Año 2</b><span>el centro actual alcanza hasta entonces, sin margen; con +20&nbsp;% ya no cumple</span></div>
+<div><b>15 de 15</b><span>casos de sensibilidad (tasa, inversiones, valor residual, demanda) en que Durán sale más caro</span></div>
+</div>
+<p class="note" style="padding-top:14px">Caso desafío resuelto con KronoLab con clientes y calles de OpenStreetMap y supuestos documentados; no es un cliente. Quedarse como hoy costaría $6,06&nbsp;M, pero deja de cumplir la promesa desde el año 3. Durán empataría solo si su inversión bajara de $2,4&nbsp;M a $1,06&nbsp;M.</p>
+</div></div>
+</section>
+
+<section class="band" id="preguntas"><div class="wrap">
+<h2>Preguntas que respondemos antes de invertir</h2>
+<div class="grid4">
+<div><h3>¿Cuántos recursos?</h3><p>Cuadrillas, cajeros, ventanillas, camiones o camas para cumplir la meta, ni uno de más.</p></div>
+<div><h3>¿Dónde ubicarlos?</h3><p>Bases y puntos de despacho sobre la red vial real, con tráfico por hora y transbordadores.</p></div>
+<div><h3>¿Con qué reglas?</h3><p>Prioridades, asignación por cercanía, turnos, horas extra y trabajo en fines de semana.</p></div>
+<div><h3>¿Cuánto cuesta cumplir?</h3><p>El costo mensual de cada opción frente a su nivel de servicio, con su margen de error.</p></div>
+</div>
+</div></section>
+
+<section class="band zone" id="metodo"><div class="wrap">
+<h2>Cómo trabajamos</h2>
+<div class="line">
+<div class="stop"><h3>Su operación</h3><p>Recogemos datos de demanda, tiempos, turnos y costos, y las preguntas que debe decidir.</p></div>
+<div class="stop"><h3>Un modelo que usted revisa</h3><p>Todo queda en una plantilla Excel en español: cada supuesto está a la vista y se puede discutir.</p></div>
+<div class="stop"><h3>Experimentos</h3><p>Comparamos las opciones con decenas de réplicas y las mismas condiciones para todas.</p></div>
+<div class="stop"><h3>Decisión</h3><p>Informe con la opción recomendada, cuánto cuesta, cuánto cumple y qué tan seguro es.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="herramienta"><div class="wrap">
+<h2>La herramienta: KronoLab Studio</h2>
+<div class="app">
+<div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="img/kronolab-studio.jpg" width="1600" height="822" loading="lazy" alt="Pantalla de KronoLab Studio con el escenario de mantenimiento de cajeros abierto en la pestaña Flujo: fuente de fallas, diagnóstico, decisión de repuesto, reparación, prueba y cierre"></div>
+<ul class="feat">
+<li><b>El flujo, dibujado y editable</b><span>Cada paso de la operación es una caja que se abre y se ajusta sin programar.</span></li>
+<li><b>La operación, sobre el mapa</b><span>Reproducción animada de cada día, con calles reales y sin conexión a internet.</span></li>
+<li><b>Experimentos con un clic</b><span>Variantes, réplicas en paralelo, gráficas y la opción recomendada con su intervalo.</span></li>
+<li><b>Hecha en Ecuador, de código abierto</b><span>Corre en su computadora; sus datos no salen de su red.</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="band zone" id="oferta"><div class="wrap offer">
+<div>
+<h2>Para empezar: un diagnóstico de 4 a 6 semanas</h2>
+<p class="lead" style="margin-top:14px">Modelamos una operación y respondemos una o dos preguntas de decisión, con precio cerrado. Sus datos se procesan en sus equipos o en los nuestros, sin servicios en la nube.</p>
+<figure class="docs"><img class="p1" src="img/informe-p1.jpg" width="680" height="880" loading="lazy" alt="Primera página del informe detallado del caso de cajeros, con el resumen y un gráfico del SLA por opción"><img class="p2" src="img/informe-p11.jpg" width="680" height="880" loading="lazy" alt="Página del informe con el gráfico de costo y SLA de las 18 variantes del experimento E4 y su tabla"><figcaption>Informe detallado del caso de cajeros, 15 páginas</figcaption></figure>
+<div class="tags"><span>Banca y cooperativas</span><span>Servicio técnico en campo</span><span>Logística y puertos</span><span>Salud</span><span>Sector público</span></div>
+</div>
+<table class="spec">
+<tr><th>Entregables</th><td>Modelo en Excel, informe en Word y PDF, libro de métricas y presentación para el comité</td></tr>
+<tr><th>Rigor</th><td>Intervalos de confianza del 95 %, comparaciones pareadas y supuestos documentados</td></tr>
+<tr><th>Territorio</th><td>Red vial de OpenStreetMap, congestión por hora y mapa animado de la operación</td></tr>
+<tr><th>Herramienta</th><td>KronoLab, de código abierto (Apache-2.0), disponible en PyPI</td></tr>
+<tr><th>Después</th><td>Actualización trimestral del modelo y capacitación de su equipo</td></tr>
+</table>
+</div></section>
+
+<section class="band close" id="contacto"><div class="wrap">
+<div><h2>Cuéntenos qué decisión tiene por delante</h2><p>Escríbanos a contacto@kronolab.ai</p></div>
+<a class="btn" href="mailto:contacto@kronolab.ai?subject=Diagn%C3%B3stico%20KronoLab">Escribir a KronoLab</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 KronoLab · Ecuador</span><span>Creado por Joffre L. León V. · <a href="https://pypi.org/project/kronolab/">kronolab en PyPI</a></span></div></footer>
+
+<script>
+{
+const R=[
+ {l:'Órdenes a tiempo',s:'SLA de 4 h hábiles, meta 90 %',a:78.7,b:97.2,max:100,u:'%'},
+ {l:'Gran Guayaquil',s:'395 puntos',a:80.3,b:97.1,max:100,u:'%'},
+ {l:'Península de Santa Elena',s:'25 puntos, a 2 h por carretera',a:52.6,b:99.4,max:100,u:'%'},
+ {l:'Atraso del 5 % más lento',s:'horas',a:23.2,b:3.9,max:25,u:'h'},
+ {l:'Costo mensual',s:'miles de USD',a:53.3,b:57.0,max:60,u:'k'}
+];
+const f=(v,u)=>u==='%'?v.toFixed(1).replace('.',',')+'\u00a0%':u==='h'?v.toFixed(1).replace('.',',')+'\u00a0h':'$'+v.toFixed(1).replace('.',',')+' k';
+const el=document.getElementById('rows');
+el.innerHTML=R.map(r=>{const pa=r.a/r.max*100,pb=r.b/r.max*100,lo=Math.min(pa,pb),w=Math.abs(pb-pa);
+return `<div class="row"><div class="lab">${r.l}<small>${r.s}</small></div><div class="track" role="img" aria-label="${r.l}: de ${f(r.a,r.u)} a ${f(r.b,r.u)}"><span class="seg" style="left:${lo}%;width:${w}%"></span><i class="dot d0" style="left:${pa}%"></i><i class="dot d1" style="left:${pb}%"></i></div><div class="val">${f(r.a,r.u)} → <b>${f(r.b,r.u)}</b></div></div>`}).join('');
+const V=[['Seguir y ampliar el centro en el año 3',6.42,1],['Ampliar ya',6.57],['Seguir y pasar a Durán en el año 3',7.48],['Mudarse a Durán ya',7.81],['Tener los dos centros',8.68]];
+const fm=v=>'$'+v.toFixed(2).replace('.',',')+'\u00a0M';
+document.getElementById('bars').innerHTML=V.map(([n,v,b])=>`<div class="pv${b?' best':''}" role="listitem"><div class="lab">${n}${b?'<small>Recomendación</small>':''}</div><div class="track2" aria-hidden="true"><div class="fill" style="width:${v/9*100}%"></div></div><div class="val"><b>${fm(v)}</b></div></div>`).join('');
+}
+</script>
+</body>
+</html>
